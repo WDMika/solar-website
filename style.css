@@ -1,0 +1,1105 @@
+/* 
+  Hazenfuss Solar - style.css 
+  Premium, modern, clean, agency-grade design.
+*/
+
+:root {
+    /* Color Palette */
+    --primary: #a5c31e;
+    --primary-hover: #94af1b;
+    --dark: #2d2d2d;
+    --dark-light: #444444;
+    --light-gray: #d2d2c3;
+    --bg-color: #ffffff;
+    --bg-light: #f8f9fa;
+    /* Very light gray */
+
+    /* Typography */
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+
+    /* Dimensions and Spacing */
+    --max-width: 1200px;
+    --nav-height: 80px;
+    --section-padding: 100px 0;
+
+    /* UI Elements */
+    --border-radius: 16px;
+    /* Soft rounded corners */
+    --border-radius-sm: 8px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(45, 45, 45, 0.05);
+    --shadow-md: 0 10px 30px rgba(45, 45, 45, 0.08);
+    --shadow-lg: 0 20px 40px rgba(45, 45, 45, 0.12);
+    --shadow-hover: 0 15px 35px rgba(165, 195, 30, 0.15);
+    /* Subtly tinted shadow */
+
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ============================================================== 
+   Reset & Base Styles
+============================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--dark-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--dark);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 2.25rem;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: var(--section-padding);
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Typography Utilities */
+.section-header {
+    margin-bottom: 4rem;
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--dark-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================================== 
+   Buttons
+============================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-large {
+    padding: 16px 36px;
+    font-size: 1.125rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    /* Need to check contrast, but standard #a5c31e works with white or dark. Let's use dark for better legibility on yellow-green */
+    color: var(--dark);
+    box-shadow: 0 4px 15px rgba(165, 195, 30, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(165, 195, 30, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background-color: white;
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+.btn-dark {
+    background-color: var(--dark);
+    color: white;
+}
+
+.btn-dark:hover {
+    background-color: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45, 45, 45, 0.3);
+}
+
+/* ============================================================== 
+   Header & Navigation
+============================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+    background-color: transparent;
+    padding: 20px 0;
+}
+
+.header.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+    /* slightly thinner */
+    box-shadow: var(--shadow-sm);
+}
+
+.header.scrolled .logo,
+.header.scrolled .nav-links a {
+    color: var(--dark);
+}
+
+.header.scrolled .menu-toggle {
+    color: var(--dark);
+}
+
+/* Add custom class for white text in nav */
+.nav-text-white .nav-links a {
+    color: white !important;
+}
+
+/* On scroll we might want them dark again for readability on white bg */
+.header.scrolled .nav-text-white .nav-links a {
+    color: var(--dark) !important;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.header:not(.scrolled) .logo {
+    color: white;
+}
+
+.logo img {
+    height: 48px;
+    width: auto;
+    transition: var(--transition);
+}
+
+.header.scrolled .logo img {
+    height: 40px;
+    /* shrink slightly on scroll */
+    filter: invert(100%);
+    /* Quick hack to make white logo dark if it's the light outline one. Alternatively, we use JS to swap SRC but invert works for black/white logos */
+}
+
+.nav-links {
+    display: none;
+    /* Mobile first */
+}
+
+.nav-cta {
+    display: none;
+    /* Mobile first */
+}
+
+.menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: white;
+    /* Default on dark hero */
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Mobile Menu Active State */
+.nav-active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.nav-active .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.nav-active .nav-links a {
+    color: var(--dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.nav-active .nav-cta {
+    display: flex;
+}
+
+/* ============================================================== 
+   Hero Section
+============================================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--dark);
+    background-image: url('assets/img/hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    /* Fix for mobile iOS */
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        background-attachment: fixed;
+        /* Parallax effect only on desktop */
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(45, 45, 45, 0.6) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding-top: var(--nav-height);
+}
+
+.hero-headline {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.hero-subline {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--light-gray);
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* ============================================================== 
+   Leistungen (Services) Section
+============================================================== */
+.services {
+    background-color: var(--bg-light);
+    position: relative;
+}
+
+/* Subtle background pattern/gradient for services to make it less empty */
+.services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(165, 195, 30, 0.05), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(165, 195, 30, 0.05), transparent 50%);
+    pointer-events: none;
+}
+
+.services .container {
+    position: relative;
+    z-index: 2;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.service-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    text-align: left;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(165, 195, 30, 0.2);
+}
+
+.service-icon {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(165, 195, 30, 0.1);
+    color: var(--primary);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+    background-color: var(--primary);
+    color: var(--dark);
+    transform: scale(1.05);
+}
+
+.service-title {
+    margin-bottom: 1rem;
+}
+
+.service-desc {
+    color: var(--dark-light);
+    margin: 0;
+}
+
+/* ============================================================== 
+   Warum Hazenfuss (Advantages) Section
+============================================================== */
+.advantages-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.advantages-img-container {
+    width: 100%;
+}
+
+.about-image {
+    width: 100%;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    object-fit: cover;
+    height: 100%;
+    max-height: 500px;
+}
+
+.section-header.left-align {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.section-header.left-align .section-subtitle {
+    margin-left: 0;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.advantage-item {
+    text-align: left;
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.advantage-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.advantage-title {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+}
+
+.advantage-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* ============================================================== 
+   Google Bewertungen (Reviews) Section
+============================================================== */
+.reviews {
+    background-color: var(--bg-color);
+}
+
+.google-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.rating-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1;
+}
+
+.stars {
+    color: #fbbc04;
+    /* Google Yellow */
+    font-size: 1.5rem;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.review-count {
+    color: var(--dark-light);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.review-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.reviewer-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.reviewer-info strong {
+    font-size: 1.125rem;
+    color: var(--dark);
+}
+
+.review-date {
+    font-size: 0.875rem;
+    color: #777;
+}
+
+.review-stars {
+    color: #fbbc04;
+    font-size: 1.125rem;
+}
+
+.review-text {
+    color: var(--dark-light);
+    font-style: italic;
+    margin: 0;
+}
+
+/* ============================================================== 
+   Aktionsangebot Banner
+============================================================== */
+.promo-banner {
+    background-color: var(--primary);
+    color: var(--dark);
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.promo-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.promo-text h2 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.promo-text p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+/* ============================================================== 
+   Lead Wizard (Anfrage-Konfigurator) Section
+============================================================== */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr 1.5fr;
+        align-items: start;
+    }
+}
+
+.contact-info .section-title {
+    margin-bottom: 1rem;
+}
+
+.contact-desc {
+    margin-bottom: 2rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.contact-detail-item i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* Wizard Container - Apple Style */
+.lead-wizard-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 24px;
+    /* More rounded, Apple-like */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    /* Soft, diffused shadow */
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+/* Progress Bar */
+.wizard-progress {
+    margin-bottom: 2.5rem;
+}
+
+.progress-bar {
+    height: 6px;
+    background-color: var(--light-gray);
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 20%;
+    /* Updated via JS */
+    background-color: var(--primary);
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.step-indicator {
+    font-size: 0.875rem;
+    color: #666;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Wizard Steps */
+.wizard-step {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wizard-step h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.step-desc {
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+/* Options Grid (Radio Buttons disguised as Cards) */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 600px) {
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.option-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.option-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: #fcfcfc;
+    border: 2px solid var(--light-gray);
+    border-radius: 16px;
+    transition: var(--transition);
+    gap: 0.75rem;
+}
+
+.option-content i {
+    font-size: 2.5rem;
+    color: var(--dark-light);
+    transition: var(--transition);
+}
+
+.option-content span {
+    font-weight: 600;
+    color: var(--dark-light);
+    text-align: center;
+    transition: var(--transition);
+}
+
+/* Active / Hover States */
+.option-card:hover .option-content {
+    border-color: #e0e0e0;
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.option-card input[type="radio"]:checked+.option-content {
+    border-color: var(--primary);
+    background-color: rgba(165, 195, 30, 0.05);
+    /* Slight tint */
+    box-shadow: 0 4px 15px rgba(165, 195, 30, 0.15);
+}
+
+.option-card input[type="radio"]:checked+.option-content i,
+.option-card input[type="radio"]:checked+.option-content span {
+    color: var(--primary);
+}
+
+/* Input Fields */
+.wizard-input-group {
+    margin-bottom: 1.5rem;
+}
+
+.wizard-input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+.wizard-input-group input,
+.wizard-select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    /* Apple style inputs */
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: #fcfcfc;
+    color: var(--dark);
+    appearance: none;
+}
+
+.wizard-input-group input:focus,
+.wizard-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(165, 195, 30, 0.15);
+    /* Softer focus ring */
+    background-color: white;
+}
+
+.wizard-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23444444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+/* Privacy Consent */
+.wizard-privacy-consent {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--primary);
+}
+
+.checkbox-label a {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Controls */
+.wizard-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.btn-outline-dark {
+    background: transparent;
+    border: 1px solid var(--light-gray);
+    color: var(--dark-light);
+}
+
+.btn-outline-dark:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+    color: var(--dark);
+}
+
+/* ============================================================== 
+   Footer
+============================================================== */
+.footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 4rem 0 2rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.footer-brand h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    color: var(--light-gray);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--light-gray);
+    font-size: 0.875rem;
+}
+
+/* ============================================================== 
+   Google Maps Section
+============================================================== */
+.location-section {
+    width: 100%;
+    margin-bottom: -10px;
+    /* Offset to connect cleanly with footer if needed */
+}
+
+.container-fluid.no-padding {
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ============================================================== 
+   Responsive Design (Desktop First overrides from Mobile First)
+============================================================== */
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    h2 {
+        font-size: 2.75rem;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Make the 5th item span 2 columns or center it, let's just let it flow naturally */
+
+    .advantages-layout {
+        grid-template-columns: 1fr;
+        /* Image top, text bottom on tablet */
+    }
+
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .footer-links {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+    h1 {
+        font-size: 4.5rem;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+    }
+
+    .nav-links a {
+        font-weight: 600;
+        font-size: 1rem;
+        color: white;
+    }
+
+    .nav-links a:hover {
+        color: var(--primary);
+    }
+
+    .nav-cta {
+        display: inline-flex;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .advantages-layout {
+        grid-template-columns: 1fr 1.5fr;
+        /* Image left, grid right on desktop */
+        gap: 4rem;
+    }
+
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2x2 grid on desktop next to image */
+    }
+
+    .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    .contact-info {
+        padding-right: 2rem;
+    }
+}
